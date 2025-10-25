@@ -4,7 +4,6 @@ const sqlite3 = require("sqlite3").verbose();
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const bodyParser = require("body-parser");
-const path = require("path");
 
 const app = express();
 
@@ -106,16 +105,6 @@ app.get("/profile", (req, res) => {
   });
 });
 
-
-// 🌐 Serve Frontend Build (React)
-const buildPath = path.join(__dirname, "../frontend/build");
-app.use(express.static(buildPath));
-
-// For any unknown routes, serve the React app
-app.get("*", (req, res) => {
-  res.sendFile(path.join(buildPath, "index.html"));
-});
-
 // ✅ Start Server
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+app.listen(PORT, () => console.log(`🚀 Backend running on port ${PORT}`));
